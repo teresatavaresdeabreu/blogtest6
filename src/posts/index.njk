@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+title: Todos os Posts
+pagination:
+  data: collections.posts
+  size: 10
+  alias: posts
+---
+
+<section class="section">
+  <h1>Todos os Posts</h1>
+  <div class="list">
+    {% for post in posts %}
+    <article class="post">
+      <div>
+        <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        {% if post.data.date %}<p class="meta">{{ post.data.date }}</p>{% endif %}
+        <p>{{ post.templateContent | striptags | truncate(240) }}</p>
+      </div>
+      {% if post.data.cover %}<img src="{{ post.data.cover }}" alt="Capa do post">{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+
+  {% if pagination.pageLinks.length > 1 %}
+    <nav class="pagination" aria-label="Paginação">
+      {% for pageEntry in pagination.pages %}
+        {% set pageUrl = pagination.hrefs[ loop.index0 ] %}
+        <a href="{{ pageUrl }}" {% if page.url == pageUrl %}aria-current="page"{% endif %}>{{ loop.index }}</a>
+        {% if not loop.last %} · {% endif %}
+      {% endfor %}
+    </nav>
+  {% endif %}
+</section>

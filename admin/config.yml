@@ -1,0 +1,38 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "src/images/uploads"
+public_folder: "/images/uploads"
+
+site_url: "/"
+publish_mode: editorial_workflow
+
+collections:
+  - name: "posts"
+    label: "Posts"
+    folder: "src/posts"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Data (AAAA-MM-DD)", name: "date", widget: "string" }
+      - { label: "Imagem de capa", name: "cover", widget: "image", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - { label: "Texto", name: "body", widget: "markdown" }
+
+  - name: "pages"
+    label: "Páginas"
+    files:
+      - file: "src/pages/about.md"
+        label: "Sobre"
+        name: "about"
+        fields:
+          - { label: "Título", name: "title", widget: "string", default: "Sobre" }
+          - { label: "Corpo", name: "body", widget: "markdown" }
+      - file: "src/pages/contact.md"
+        label: "Contacto"
+        name: "contact"
+        fields:
+          - { label: "Título", name: "title", widget: "string", default: "Contacto" }
+          - { label: "Corpo", name: "body", widget: "markdown" }
